@@ -1,0 +1,151 @@
+
+/* CSS Variables */
+:root {
+    --primary-color: #2563eb;
+    --dark-color: #1e293b;
+    --light-color: #f1f5f9;
+    --white-color: #ffffff;
+}
+
+/* Basic Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background-color: var(--dark-color);
+    padding: 20px 8%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--white-color);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--white-color);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* Sections */
+section {
+    padding: 70px 8%;
+}
+
+#about {
+    text-align: center;
+    background-color: var(--white-color);
+}
+
+#about h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+#about h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+#projects h2,
+#contact h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Project Cards */
+.project-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    background-color: var(--white-color);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    flex: 1;
+    min-width: 220px;
+    transition: transform 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.project-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+
+/* Contact */
+#contact {
+    background-color: var(--white-color);
+    text-align: center;
+}
+
+#contact a {
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    #about h1 {
+        font-size: 28px;
+    }
+}
