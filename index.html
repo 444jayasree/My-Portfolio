@@ -12,15 +12,23 @@
 
     <!-- Header -->
     <header>
-        <nav>
-            <h2 class="logo">My Portfolio</h2>
+        
+<nav>
+    <h2 class="logo">My Portfolio</h2>
 
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <button class="menu-toggle" id="menu-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <ul id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
     </header>
 
     <!-- Main Content -->
@@ -38,34 +46,32 @@
             </p>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects">
-            <h2>My Projects</h2>
+        
+<!-- Projects Section -->
+<section id="projects">
 
-            <div class="project-container">
+    <h2>My Projects</h2>
 
-                <div class="project-card">
-                    <h3>AI Financial Advisor</h3>
-                    <p>A website that helps users understand
-                    their financial activities.</p>
-                    <a href="#">View Project</a>
-                </div>
+    <!-- Project Filter Buttons -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="All">
+            All
+        </button>
 
-                <div class="project-card">
-                    <h3>Career Guidance Chatbot</h3>
-                    <p>A chatbot that recommends career paths
-                    based on skills and interests.</p>
-                    <a href="#">View Project</a>
-                </div>
+        <button class="filter-btn" data-filter="HTML/CSS">
+            HTML/CSS
+        </button>
 
-                <div class="project-card">
-                    <h3>Expense Tracker</h3>
-                    <p>A website to manage and track daily expenses.</p>
-                    <a href="#">View Project</a>
-                </div>
+        <button class="filter-btn" data-filter="JavaScript">
+            JavaScript
+        </button>
+    </div>
 
-            </div>
-        </section>
+    <!-- JavaScript will generate project cards here -->
+    <div class="project-container" id="project-container">
+    </div>
+
+</section>
 
         <!-- Contact Section -->
         <section id="contact">
@@ -95,5 +101,6 @@
         <p>© 2026 Jaya Sree. All Rights Reserved.</p>
     </footer>
 
+<script src="script.js"></script>
 </body>
 </html>

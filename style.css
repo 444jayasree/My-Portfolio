@@ -1,5 +1,5 @@
 
-/* CSS Variables */
+/* 1. CSS Variables */
 :root {
     --primary-color: #2563eb;
     --dark-color: #1e293b;
@@ -7,7 +7,7 @@
     --white-color: #ffffff;
 }
 
-/* Basic Styling */
+/* 2. Basic Styling */
 * {
     margin: 0;
     padding: 0;
@@ -25,7 +25,7 @@ body {
     line-height: 1.6;
 }
 
-/* Navigation */
+/* 3. Navigation */
 header {
     background-color: var(--dark-color);
     padding: 20px 8%;
@@ -35,6 +35,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 .logo {
@@ -56,7 +57,17 @@ nav a:hover {
     color: #60a5fa;
 }
 
-/* Sections */
+/* 4. Hamburger Button */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* 5. Sections */
 section {
     padding: 70px 8%;
 }
@@ -82,22 +93,24 @@ section {
     margin-bottom: 30px;
 }
 
-/* Project Cards */
+/* 6. Project Container */
 .project-container {
     display: flex;
-    gap: 25px;
-    justify-content: center;
+    flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
 }
 
+/* 7. Project Cards */
 .project-card {
+    flex: 1 1 250px;
+    min-width: 0;
     background-color: var(--white-color);
     padding: 25px;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    flex: 1;
-    min-width: 220px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s;
 }
 
@@ -116,7 +129,7 @@ section {
     color: var(--primary-color);
 }
 
-/* Contact */
+/* 8. Contact */
 #contact {
     background-color: var(--white-color);
     text-align: center;
@@ -126,7 +139,7 @@ section {
     color: var(--primary-color);
 }
 
-/* Footer */
+/* 9. Footer */
 footer {
     background-color: var(--dark-color);
     color: var(--white-color);
@@ -134,18 +147,82 @@ footer {
     padding: 20px;
 }
 
-/* Mobile Responsive */
+/* 10. Mobile Responsive Design */
 @media (max-width: 600px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
     nav {
-        flex-direction: column;
+        flex-wrap: wrap;
         gap: 15px;
     }
 
+    .menu-toggle {
+        display: block;
+    }
+
     nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding: 15px;
         gap: 15px;
+    }
+
+    nav ul.open {
+        display: flex;
+    }
+
+    .project-container {
+        flex-direction: column;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+
+    section {
+        padding: 40px 5%;
     }
 
     #about h1 {
         font-size: 28px;
     }
+}
+
+
+/* Project Filter Buttons */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.project-tags {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 12px;
 }
