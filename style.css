@@ -313,3 +313,96 @@ body.dark .github-repo-details {
 .theme-toggle:hover {
     opacity: 0.85;
 }
+
+
+/* WEEK 4 - CONTACT FORM */
+
+.contact-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.error-message {
+    display: block;
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+#form-status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+#contact-form button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   WEEK 4 - ACCESSIBILITY IMPROVEMENTS
+===================================== */
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Improve form field focus */
+.form-group input:focus-visible,
+.form-group textarea:focus-visible {
+    border-color: #2563eb;
+}
+
+/* Make error messages readable */
+.error-message {
+    color: #dc2626;
+    font-weight: 500;
+}
+
+/* Improve status message visibility */
+#form-status {
+    font-size: 15px;
+    line-height: 1.6;
+}

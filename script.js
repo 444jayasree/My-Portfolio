@@ -306,3 +306,79 @@ if (themeToggle) {
 }
 
 console.log("Portfolio JavaScript loaded successfully!");
+
+
+// =====================================
+// WEEK 4 - CONTACT FORM VALIDATION
+// =====================================
+
+const contactForm = document.querySelector("#contact-form");
+
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+
+const nameError = document.querySelector("#name-error");
+const emailError = document.querySelector("#email-error");
+const messageError = document.querySelector("#message-error");
+
+const formStatus = document.querySelector("#form-status");
+
+contactForm.addEventListener("submit", function(event) {
+
+    // Prevent the page from refreshing
+    event.preventDefault();
+
+    // Clear previous error messages
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
+    formStatus.textContent = "";
+
+    let isValid = true;
+
+    // Validate name
+    if (nameInput.value.trim() === "") {
+        nameError.textContent = "Please enter your name.";
+        isValid = false;
+    }
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (emailInput.value.trim() === "") {
+        emailError.textContent = "Please enter your email.";
+        isValid = false;
+    } else if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = "Please enter a valid email address.";
+        isValid = false;
+    }
+
+    // Validate message
+    if (messageInput.value.trim() === "") {
+        messageError.textContent = "Please enter your message.";
+        isValid = false;
+    } else if (messageInput.value.trim().length < 20) {
+        messageError.textContent =
+            "Message must contain at least 20 characters.";
+        isValid = false;
+    }
+
+    // Stop if any field is invalid
+    if (!isValid) {
+        formStatus.textContent =
+            "Please correct the errors and try again.";
+        formStatus.style.color = "#dc2626";
+        return;
+    }
+
+    // Success message
+    formStatus.textContent =
+        "Thank you! Your message has been submitted successfully.";
+
+    formStatus.style.color = "#16a34a";
+
+    // Reset the form after successful validation
+    contactForm.reset();
+
+});
